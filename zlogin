@@ -13,6 +13,12 @@
 #     listet Prozess auf
 eval "$(fzf --zsh)"
 
+# Protecting SSH Keys with macOS Secure Enclave
+# https://gatezh.com/posts/macos-secure-enclave-ssh-keys/
+if [[ $OSTYPE == darwin* ]]; then
+	export SSH_SK_PROVIDER=/usr/lib/ssh-keychain.dylib
+fi
+
 # Zur Vorbereitung "dircolors -p > ~/.dircolors" ausführen und dann diese Datenbank anpassen.
 # dircolors liest dann die Datenbank und erzeugt daraus Bash-Code.
 if [[ -f "$HOME/.dircolors" ]]; then
