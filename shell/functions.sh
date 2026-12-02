@@ -47,9 +47,11 @@ function gim () {
 }
 
 # fzf ist der fuzzy file finder
+# --multi erlaubt die Auswahl mehrerer Dateien mittels Tab/Shift-Tab
+# --bind bindet die Hotkeys auf "alle auswählen" und "alle deaktivieren"
 function f() {
 	if command_exists fzf ; then
-		e "$(fzf)"
+		e $(fzf --multi --bind 'ctrl-a:select-all,ctrl-d:deselect-all')
 	else
 		echo_error "Please install fzf: https://github.com/junegunn/fzf"
 	fi
